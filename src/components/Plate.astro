@@ -1,0 +1,376 @@
+---
+import { plateMeta, type PlateId } from '../data/plates';
+
+interface Props {
+  id: PlateId;
+  uid?: string;
+  caption?: string;
+}
+
+const { id, uid, caption } = Astro.props;
+const meta = plateMeta[id];
+const titleId = `plate-${uid ?? id}`;
+const label = caption ?? meta.caption;
+const mono = 'JetBrains Mono, ui-monospace, monospace';
+const serif = 'Instrument Serif, Palatino, Georgia, serif';
+---
+
+<div class="plate-frame">
+  <svg viewBox="0 0 600 760" role="img" aria-labelledby={titleId} class="block h-auto w-full">
+    <title id={titleId}>{meta.title}</title>
+    <rect width="600" height="760" fill="var(--paper)"></rect>
+
+    {
+      id === 'meridian' && (
+        <g>
+          <g stroke="var(--ink)" stroke-width="1" fill="none">
+            <line x1="96" y1="180" x2="504" y2="180"></line>
+            <line x1="96" y1="300" x2="504" y2="300"></line>
+            <line x1="96" y1="420" x2="504" y2="420"></line>
+            <line x1="96" y1="540" x2="504" y2="540"></line>
+            <line x1="168" y1="130" x2="168" y2="600"></line>
+            <line x1="300" y1="130" x2="300" y2="600"></line>
+            <line x1="432" y1="130" x2="432" y2="600"></line>
+          </g>
+          <polyline
+            points="168,540 168,180 300,420 432,180 432,540"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-width="2.4"
+            stroke-linejoin="miter"
+          ></polyline>
+          <rect x="292" y="412" width="16" height="16" fill="var(--olive)"></rect>
+          <g stroke="var(--ink)" stroke-width="1.25" fill="none">
+            <path d="M78 148h22M78 148v22"></path>
+            <path d="M522 148h-22M522 148v22"></path>
+            <path d="M78 592h22M78 592v-22"></path>
+            <path d="M522 592h-22M522 592v-22"></path>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      id === 'kestrel' && (
+        <g fill="none" stroke="var(--ink)">
+          <line x1="70" y1="600" x2="530" y2="600" stroke-width="1.6"></line>
+          <rect x="205" y="150" width="190" height="450" stroke-width="2.2"></rect>
+          <circle cx="300" cy="250" r="22" fill="var(--olive)" stroke="none"></circle>
+          <circle cx="300" cy="250" r="7" fill="var(--paper)" stroke="none"></circle>
+          <circle cx="300" cy="430" r="68" stroke-width="2"></circle>
+          <circle cx="300" cy="430" r="44" stroke-width="1"></circle>
+          <circle cx="300" cy="430" r="8" stroke-width="1.5"></circle>
+          <rect x="258" y="548" width="84" height="14" stroke-width="1.5"></rect>
+          <line x1="205" y1="112" x2="395" y2="112" stroke-width="1"></line>
+          <line x1="205" y1="104" x2="205" y2="120" stroke-width="1"></line>
+          <line x1="395" y1="104" x2="395" y2="120" stroke-width="1"></line>
+          <text
+            x="300"
+            y="100"
+            text-anchor="middle"
+            fill="var(--ink)"
+            stroke="none"
+            font-family={mono}
+            font-size="12"
+          >
+            420
+          </text>
+        </g>
+      )
+    }
+
+    {
+      id === 'atelier' && (
+        <g>
+          <rect
+            x="110"
+            y="128"
+            width="380"
+            height="452"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-width="16"
+          ></rect>
+          <rect x="176" y="196" width="248" height="300" fill="var(--olive)"></rect>
+          <rect x="268" y="568" width="64" height="24" fill="var(--paper)"></rect>
+          <circle cx="300" cy="340" r="28" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"></circle>
+          <line x1="300" y1="316" x2="300" y2="364" stroke="var(--ink)" stroke-width="1"></line>
+          <line x1="272" y1="340" x2="328" y2="340" stroke="var(--ink)" stroke-width="1"></line>
+          <rect x="196" y="216" width="8" height="8" fill="var(--ink)"></rect>
+          <rect x="396" y="216" width="8" height="8" fill="var(--ink)"></rect>
+          <rect x="196" y="468" width="8" height="8" fill="var(--ink)"></rect>
+          <rect x="396" y="468" width="8" height="8" fill="var(--ink)"></rect>
+          <line x1="500" y1="150" x2="500" y2="190" stroke="var(--ink)" stroke-width="1.25"></line>
+          <polyline points="500,150 494,162 506,162" fill="var(--ink)"></polyline>
+          <text x="492" y="142" text-anchor="middle" fill="var(--ink)" font-family={mono} font-size="12">
+            N
+          </text>
+        </g>
+      )
+    }
+
+    {
+      id === 'northline' && (
+        <g>
+          {
+            [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+              <g>
+                <line
+                  x1="100"
+                  y1={160 + i * 56}
+                  x2="520"
+                  y2={160 + i * 56}
+                  stroke="var(--ink)"
+                  stroke-width="1"
+                ></line>
+                <line
+                  x1="88"
+                  y1={160 + i * 56}
+                  x2="100"
+                  y2={160 + i * 56}
+                  stroke="var(--ink)"
+                  stroke-width="1.5"
+                ></line>
+              </g>
+            ))
+          }
+          <polyline
+            points="100,216 220,216 300,384 430,384 520,496"
+            fill="none"
+            stroke="var(--olive)"
+            stroke-width="3"
+            stroke-linejoin="miter"
+          ></polyline>
+          {
+            [
+              [100, 216],
+              [220, 216],
+              [300, 384],
+              [430, 384],
+              [512, 496],
+            ].map(([x, y]) => (
+              <rect x={x - 4} y={y - 4} width="8" height="8" fill="var(--ink)"></rect>
+            ))
+          }
+        </g>
+      )
+    }
+
+    {
+      id === 'field' && (
+        <g fill="none" stroke="var(--ink)">
+          <path
+            d="M180 110H420V220H530V440H420V550H180V440H70V220H180Z"
+            stroke-width="1.75"
+          ></path>
+          <g stroke-dasharray="4 4" stroke-width="1">
+            <line x1="180" y1="220" x2="420" y2="220"></line>
+            <line x1="180" y1="440" x2="420" y2="440"></line>
+            <line x1="180" y1="220" x2="180" y2="440"></line>
+            <line x1="420" y1="220" x2="420" y2="440"></line>
+          </g>
+          <circle cx="300" cy="330" r="36" fill="var(--olive)" stroke="none"></circle>
+          <circle cx="300" cy="330" r="22" stroke="var(--paper)" stroke-width="1.5"></circle>
+          <g stroke-width="1.25">
+            <path d="M54 96h18M54 96v18"></path>
+            <path d="M546 96h-18M546 96v18"></path>
+            <path d="M54 564h18M54 564v-18"></path>
+            <path d="M546 564h-18M546 564v-18"></path>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      id === 'vellum' && (
+        <g>
+          <rect x="280" y="150" width="250" height="180" fill="var(--olive)"></rect>
+          <g fill="none" stroke="var(--ink)" stroke-width="1.6">
+            <rect x="70" y="150" width="210" height="180"></rect>
+            <rect x="280" y="150" width="250" height="180"></rect>
+            <rect x="70" y="330" width="160" height="240"></rect>
+            <rect x="230" y="330" width="150" height="240"></rect>
+            <rect x="380" y="330" width="150" height="260"></rect>
+          </g>
+          <rect x="274" y="220" width="12" height="44" fill="var(--paper)"></rect>
+          <rect x="120" y="324" width="46" height="12" fill="var(--paper)"></rect>
+          <rect x="374" y="420" width="12" height="48" fill="var(--paper)"></rect>
+          <g font-family={mono} font-size="13">
+            <text x="86" y="176" fill="var(--ink)">01</text>
+            <text x="296" y="176" fill="var(--paper)">02</text>
+            <text x="86" y="356" fill="var(--ink)">03</text>
+            <text x="246" y="356" fill="var(--ink)">04</text>
+            <text x="396" y="356" fill="var(--ink)">05</text>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      id === 'calder' && (
+        <g>
+          <rect x="155" y="96" width="290" height="530" fill="none" stroke="var(--ink)" stroke-width="1.75"></rect>
+          <line x1="198" y1="96" x2="198" y2="626" stroke="var(--ink)" stroke-width="1"></line>
+          <line x1="220" y1="168" x2="410" y2="168" stroke="var(--ink)" stroke-width="2"></line>
+          {
+            [200, 176, 210, 160, 188, 150, 204, 170, 186, 92, 198, 164, 178, 142, 190].map(
+              (width, i) => (
+                <line
+                  x1="220"
+                  y1={206 + i * 22}
+                  x2={220 + width}
+                  y2={206 + i * 22}
+                  stroke={i === 9 ? 'var(--olive)' : 'var(--ink)'}
+                  stroke-width={i === 9 ? 2.25 : 1}
+                ></line>
+              ),
+            )
+          }
+          <text x="400" y="600" text-anchor="end" fill="var(--muted)" font-family={mono} font-size="12">
+            07
+          </text>
+        </g>
+      )
+    }
+
+    {
+      id === 'orchard' && (
+        <g fill="none" stroke="var(--ink)">
+          <line x1="60" y1="560" x2="540" y2="560" stroke-width="2"></line>
+          <path d="M130 560V340H200V240H420V300H500V560" stroke-width="2"></path>
+          <rect x="200" y="240" width="220" height="12" fill="var(--olive)" stroke="none"></rect>
+          <line x1="155" y1="400" x2="250" y2="400" stroke-width="1"></line>
+          <line x1="155" y1="435" x2="250" y2="435" stroke-width="1"></line>
+          <line x1="155" y1="470" x2="250" y2="470" stroke-width="1"></line>
+          <line x1="155" y1="505" x2="250" y2="505" stroke-width="1"></line>
+          <line x1="440" y1="390" x2="485" y2="390" stroke-width="1"></line>
+          <line x1="440" y1="425" x2="485" y2="425" stroke-width="1"></line>
+          <line x1="440" y1="460" x2="485" y2="460" stroke-width="1"></line>
+          <line x1="86" y1="240" x2="86" y2="560" stroke-width="1"></line>
+          <line x1="78" y1="240" x2="94" y2="240" stroke-width="1"></line>
+          <line x1="78" y1="560" x2="94" y2="560" stroke-width="1"></line>
+          <text
+            x="74"
+            y="408"
+            text-anchor="end"
+            fill="var(--ink)"
+            stroke="none"
+            font-family={mono}
+            font-size="12"
+          >
+            3.2
+          </text>
+        </g>
+      )
+    }
+
+    {
+      id === 'meridian-type' && (
+        <g>
+          <line x1="64" y1="250" x2="540" y2="250" stroke="var(--ink)" stroke-width="1"></line>
+          <line x1="64" y1="360" x2="540" y2="360" stroke="var(--ink)" stroke-width="1"></line>
+          <line x1="64" y1="470" x2="540" y2="470" stroke="var(--olive)" stroke-width="1.75"></line>
+          <text
+            x="72"
+            y="460"
+            fill="var(--ink)"
+            font-family={serif}
+            font-size="250"
+            font-style="normal"
+          >
+            A
+          </text>
+          <text
+            x="300"
+            y="460"
+            fill="var(--ink)"
+            font-family={serif}
+            font-size="250"
+            font-style="italic"
+          >
+            a
+          </text>
+          <text x="72" y="508" fill="var(--muted)" font-family={mono} font-size="12">
+            ROMAN
+          </text>
+          <text x="300" y="508" fill="var(--muted)" font-family={mono} font-size="12">
+            ITALIC
+          </text>
+        </g>
+      )
+    }
+
+    {
+      id === 'meridian-color' && (
+        <g>
+          <rect x="48" y="156" width="150" height="320" fill="#F7F6F2" stroke="var(--ink)" stroke-width="1"></rect>
+          <rect x="224" y="156" width="150" height="320" fill="#141413" stroke="var(--ink)" stroke-width="1"></rect>
+          <rect x="400" y="156" width="150" height="320" fill="#3F4D36" stroke="var(--ink)" stroke-width="1"></rect>
+          <g fill="var(--ink)" font-family={mono} font-size="12">
+            <text x="48" y="510">PAPER</text>
+            <text x="48" y="530">#F7F6F2</text>
+            <text x="224" y="510">INK</text>
+            <text x="224" y="530">#141413</text>
+            <text x="400" y="510">OLIVE</text>
+            <text x="400" y="530">#3F4D36</text>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      id === 'kestrel-section' && (
+        <g fill="none" stroke="var(--ink)">
+          <rect x="160" y="120" width="280" height="480" stroke-width="2"></rect>
+          <rect
+            x="188"
+            y="148"
+            width="224"
+            height="424"
+            stroke-width="1"
+            stroke-dasharray="4 5"
+          ></rect>
+          <polygon points="230,360 370,360 345,455 255,455" stroke-width="1.6"></polygon>
+          <rect x="275" y="455" width="50" height="30" fill="var(--olive)" stroke="none"></rect>
+          <polygon points="265,205 335,205 322,248 278,248" stroke-width="1.5"></polygon>
+          <rect x="288" y="248" width="24" height="12" stroke-width="1.25"></rect>
+        </g>
+      )
+    }
+
+    {
+      id === 'kestrel-arc' && (
+        <g fill="none">
+          <line x1="150" y1="370" x2="540" y2="370" stroke="var(--ink)" stroke-width="1"></line>
+          {
+            [70, 130, 190, 250].map((radius, i) => (
+              <path
+                d={`M150 ${370 - radius} A ${radius} ${radius} 0 0 1 150 ${370 + radius}`}
+                stroke={i === 2 ? 'var(--olive)' : 'var(--ink)'}
+                stroke-width={i === 2 ? 2.6 : 1.25}
+              ></path>
+            ))
+          }
+          <circle cx="150" cy="370" r="5" fill="var(--ink)"></circle>
+        </g>
+      )
+    }
+
+    <line x1="36" y1="672" x2="564" y2="672" stroke="var(--line)" stroke-width="1"></line>
+    <text x="36" y="706" fill="var(--muted)" font-family={mono} font-size="12" letter-spacing="1.5">
+      {meta.index}
+    </text>
+    <text
+      x="564"
+      y="706"
+      text-anchor="end"
+      fill="var(--muted)"
+      font-family={mono}
+      font-size="12"
+      letter-spacing="1.5"
+      style="text-transform: uppercase"
+    >
+      {label}
+    </text>
+  </svg>
+</div>
