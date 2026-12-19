@@ -1,0 +1,208 @@
+---
+import { site } from '../config/site';
+import Mark from './Mark.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function active(href: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-paper">
+  <div class="shell flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+    <a href="/" class="text-[1.65rem]" aria-label={`${site.name}, home`}>
+      <Mark />
+    </a>
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={active(item.href) ? 'page' : undefined}
+            class:list={[
+              'meta pb-1 transition-colors duration-[180ms] hover:text-olive',
+              active(item.href) ? 'text-ink shadow-[inset_0_-1px_0_var(--ink)]' : 'text-muted',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <button type="button" class="meta text-muted" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+        <span aria-hidden="true" class="dark:hidden">Dark</span>
+        <span aria-hidden="true" class="hidden dark:inline">Light</span>
+      </button>
+    </nav>
+    <div class="flex items-center gap-4 md:hidden">
+      <button type="button" class="meta text-muted" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+        <span aria-hidden="true" class="dark:hidden">Dark</span>
+        <span aria-hidden="true" class="hidden dark:inline">Light</span>
+      </button>
+      <button
+        type="button"
+        class="meta text-ink"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div id="site-menu" data-drawer hidden class="fixed inset-0 z-50 overflow-hidden md:hidden">
+    <div
+      data-panel
+      class="drawer-panel flex h-full w-full flex-col bg-paper"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+    >
+      <div class="flex h-16 items-center justify-between border-b border-line px-5">
+        <span class="text-[1.65rem]"><Mark /></span>
+        <button type="button" class="meta text-ink" data-menu-close>Close</button>
+      </div>
+      <nav class="flex flex-1 flex-col justify-center gap-3 px-5" aria-label="Mobile">
+        {
+          site.nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={active(item.href) ? 'page' : undefined}
+              class:list={[
+                'serif text-[3rem] leading-none tracking-[-0.03em]',
+                active(item.href) && 'text-olive',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="border-t border-line px-5 py-6">
+        <a class="anywhere meta text-muted hover:text-olive" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="meta mt-3 text-muted">{site.address.locality}</p>
+        <button type="button" class="meta mt-5 text-muted" data-theme-toggle aria-pressed="false" aria-label="Switch color theme">
+          <span aria-hidden="true" class="dark:hidden">Dark</span>
+          <span aria-hidden="true" class="hidden dark:inline">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  if (root.dataset.navReady !== 'true') {
+    root.dataset.navReady = 'true';
+    const key = root.getAttribute('data-theme-key') || 'hale-theme';
+
+    const syncTheme = () => {
+      const dark = root.classList.contains('dark');
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(dark));
+      });
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? '#111110' : '#F7F6F2';
+    };
+
+    const applyTheme = (theme: 'light' | 'dark', persist: boolean) => {
+      const dark = theme === 'dark';
+      root.classList.toggle('dark', dark);
+      root.style.colorScheme = theme;
+      if (persist) {
+        try {
+          localStorage.setItem(key, theme);
+        } catch {
+          /* private mode */
+        }
+      }
+      syncTheme();
+    };
+
+    syncTheme();
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (!target.closest('[data-theme-toggle]')) return;
+      applyTheme(root.classList.contains('dark') ? 'light' : 'dark', true);
+    });
+
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', (event) => {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem(key);
+      } catch {
+        stored = null;
+      }
+      if (stored === 'light' || stored === 'dark') return;
+      applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+
+    const drawer = document.querySelector<HTMLElement>('[data-drawer]');
+    const panel = document.querySelector<HTMLElement>('[data-panel]');
+    const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+    const closeButton = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+    let closeTimer = 0;
+
+    const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (!drawer || !panel || drawer.hidden) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const nodes = [...panel.querySelectorAll<HTMLElement>('a, button')].filter(
+        (node) => !node.hasAttribute('disabled'),
+      );
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    const openMenu = () => {
+      if (!drawer || !panel || !openButton) return;
+      window.clearTimeout(closeTimer);
+      drawer.hidden = false;
+      openButton.setAttribute('aria-expanded', 'true');
+      root.style.overflow = 'hidden';
+      if (reduced()) panel.classList.add('is-open');
+      else requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-open')));
+      closeButton?.focus();
+      document.addEventListener('keydown', onKey);
+    };
+
+    const closeMenu = () => {
+      if (!drawer || !panel || !openButton) return;
+      panel.classList.remove('is-open');
+      openButton.setAttribute('aria-expanded', 'false');
+      root.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      closeTimer = window.setTimeout(() => {
+        drawer.hidden = true;
+      }, reduced() ? 0 : 200);
+      openButton.focus();
+    };
+
+    openButton?.addEventListener('click', openMenu);
+    closeButton?.addEventListener('click', closeMenu);
+    drawer?.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('a')) closeMenu();
+    });
+  }
+</script>

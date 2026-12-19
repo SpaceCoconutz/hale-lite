@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Plate from '../components/Plate.astro';
+import { site } from '../config/site';
+import { projects } from '../data/projects';
+
+const featured = projects.filter((project) => project.featured);
+const lead = featured[0];
+const rest = featured.slice(1, 4);
+---
+
+<BaseLayout title={site.name} description={site.description} home>
+  <section class="shell pb-16 pt-12 md:pb-20 md:pt-16">
+    <p class="meta text-muted">Studio · {site.address.locality} · Est. {site.founded}</p>
+    <div class="mt-8 grid grid-cols-12 items-start gap-x-6 gap-y-10">
+      <h1 class="display col-span-12 lg:col-span-8">
+        Hold the<br /><em>measure.</em>
+      </h1>
+      <div class="col-span-12 lg:col-span-4 lg:border-l lg:border-olive lg:pl-6 lg:pt-2">
+        <div class="mb-6 h-px w-12 bg-olive lg:hidden" aria-hidden="true"></div>
+        <p class="meta text-muted">{site.address.locality}</p>
+        <p class="mt-4 text-[1.05rem] leading-relaxed md:text-[1.125rem]">
+          Hale is an independent studio for identity, books, and websites. This is the two-page lite: a home page and a work index, in the same type and grid as the full template.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="shell py-14 md:py-20">
+      <div class="grid grid-cols-12 items-baseline gap-x-6 gap-y-4">
+        <p class="meta col-span-2 text-muted">02</p>
+        <h2 class="serif col-span-8 text-[2rem] tracking-[-0.03em] md:col-span-6">Selected work</h2>
+        <a class="text-link col-span-12 justify-self-start md:col-span-4 md:justify-self-end" href="/work">Index</a>
+      </div>
+      {
+        lead && (
+          <a class="group mt-12 grid grid-cols-12 items-stretch gap-x-6 gap-y-8" href="/work">
+            <div class="col-span-12 lg:col-span-6">
+              <Plate id={lead.plate} uid={`home-${lead.slug}`} />
+            </div>
+            <div class="col-span-12 flex flex-col justify-between gap-10 lg:col-span-5 lg:col-start-8">
+              <p class="meta text-muted">Featured · 01</p>
+              <div>
+                <h3 class="item-title serif text-[clamp(2.4rem,4vw,3.6rem)] leading-none tracking-[-0.03em]">{lead.title}</h3>
+                <p class="mt-5 max-w-sm leading-relaxed">{lead.excerpt}</p>
+                <p class="meta mt-6 text-muted">{lead.discipline} · {lead.year}</p>
+                <span class="text-link mt-6">View the index</span>
+              </div>
+            </div>
+          </a>
+        )
+      }
+      <div class="mt-16 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-3">
+        {
+          rest.map((project) => (
+            <a class="group block" href="/work">
+              <Plate id={project.plate} uid={`home-${project.slug}`} />
+              <div class="mt-4 flex items-baseline justify-between gap-3">
+                <h3 class="item-title serif text-[1.65rem] leading-none tracking-[-0.02em]">{project.title}</h3>
+                <span class="meta text-muted">{project.year}</span>
+              </div>
+              <p class="meta mt-2 text-muted">{project.discipline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line">
+    <div class="shell grid grid-cols-12 items-end gap-x-6 gap-y-10 py-16 md:py-24">
+      <h2 class="display col-span-12 text-[clamp(2.6rem,5vw,4.4rem)] lg:col-span-8">A project, when the time is right.</h2>
+      <p class="col-span-12 lg:col-span-3 lg:col-start-10">
+        <a class="anywhere serif text-[1.7rem] leading-none tracking-[-0.03em] transition-colors duration-[180ms] hover:text-olive" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

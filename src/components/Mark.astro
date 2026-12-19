@@ -1,0 +1,14 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-end gap-[0.35rem] whitespace-nowrap', className]}>
+  <span class="serif leading-none tracking-[-0.03em]">{site.name}</span>
+  <span class="mb-[0.16em] inline-block h-[0.32em] w-[0.32em] shrink-0 bg-olive" aria-hidden="true"></span>
+</span>

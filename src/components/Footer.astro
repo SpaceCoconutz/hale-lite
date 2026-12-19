@@ -1,0 +1,45 @@
+---
+import { site } from '../config/site';
+import Mark from './Mark.astro';
+---
+
+<footer class="mt-8 border-t border-line">
+  <div class="shell py-14 md:py-16">
+    <div class="grid grid-cols-12 gap-x-6 gap-y-12">
+      <div class="col-span-12 md:col-span-4">
+        <a href="/" class="text-[2rem]" aria-label={`${site.name}, home`}>
+          <Mark />
+        </a>
+        <p class="mt-4 max-w-xs leading-relaxed">{site.shortPitch}</p>
+      </div>
+      <div class="col-span-6 md:col-span-2 md:col-start-6">
+        <p class="meta text-muted">Index</p>
+        <ul class="mt-4 space-y-2">
+          <li><a class="transition-colors duration-[180ms] hover:text-olive" href="/">Home</a></li>
+          {
+            site.nav.map((item) => (
+              <li>
+                <a class="transition-colors duration-[180ms] hover:text-olive" href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="col-span-6 md:col-span-3">
+        <p class="meta text-muted">Visit</p>
+        <address class="mt-4 leading-relaxed">
+          {site.address.street}<br />
+          {site.address.postalCode} {site.address.locality}<br />
+          {site.address.country}
+        </address>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-baseline md:justify-between">
+      <p class="meta text-muted">© {site.copyrightYear} {site.name}</p>
+      <p class="meta text-muted">{site.colophon}</p>
+      <a class="meta text-muted transition-colors duration-[180ms] hover:text-olive" href={site.proUrl}>Hale Pro</a>
+    </div>
+  </div>
+</footer>
