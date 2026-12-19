@@ -1,8 +1,10 @@
 # Hale Lite
 
-A free two-page studio site. Home and a filterable work index, set in the same type and grid as [Hale Pro](https://spacecoconutz.github.io/hale-studio/).
+A free two-page studio site. Home and a filterable work index, set in the same type and grid as the full 11-page [Hale Pro storefront](https://spacecoconutz.github.io/hale-studio/).
 
-Live demo: [https://spacecoconutz.github.io/hale-studio/demo/](https://spacecoconutz.github.io/hale-studio/demo/)
+Live demo: [https://spacecoconutz.github.io/hale-studio/lite/](https://spacecoconutz.github.io/hale-studio/lite/)
+
+Full 11-page Hale Pro demo: [https://spacecoconutz.github.io/hale-studio/demo/](https://spacecoconutz.github.io/hale-studio/demo/)
 
 ![Hale Lite home](assets/home.png)
 
